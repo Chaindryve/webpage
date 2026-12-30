@@ -2,14 +2,38 @@ import { connection } from "next/server";
 import { computeSummary } from "@/lib/ratings";
 import { prisma } from "@/lib/db";
 
+type RatingQueryResult = {
+  stars: number;
+  createdAt: Date;
+};
+
 export default async function RatingSummary() {
   await connection();
 
-  const ratings = await prisma.rating.findMany({
-    where: { status: "APPROVED" },
-    select: { stars: true, createdAt: true },
-    orderBy: { createdAt: "desc" },
-  });
+  let ratings: RatingQueryResult[];
+
+  try {
+    ratings = await prisma.rating.findMany({
+      where: { status: "APPROVED" },
+      select: { stars: true, createdAt: true },
+      orderBy: { createdAt: "desc" },
+    });
+  } catch (error) {
+    console.error("Unable to load customer ratings", error);
+    return (
+      <section
+        aria-labelledby="rating-heading"
+        className="rounded-xl border border-brand-dark/15 bg-white p-6"
+      >
+        <h2 id="rating-heading" className="text-2xl font-bold">
+          Customer service rating
+        </h2>
+        <p role="status" className="mt-3 leading-7 text-brand-700">
+          Customer ratings are temporarily unavailable.
+        </p>
+      </section>
+    );
+  }
   const summary = computeSummary(ratings.map((rating) => rating.stars));
   const updatedAt =
     ratings[0]?.createdAt.toLocaleDateString("en", {

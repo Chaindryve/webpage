@@ -1,0 +1,31 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Rating {
+  id                 String       @id @default(uuid())
+  stars              Int
+  comment            String?
+  displayName        String?
+  email              String?
+  referenceId        String?      @unique
+  publicConsent      Boolean      @default(false)
+  consentTextVersion String
+  consentAt          DateTime
+  status             RatingStatus @default(APPROVED)
+  removalReason      String?
+  createdAt          DateTime     @default(now())
+
+  @@index([status, createdAt])
+}
+
+enum RatingStatus {
+  APPROVED
+  FLAGGED
+  REMOVED
+}

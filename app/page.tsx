@@ -1,6 +1,8 @@
+import { Suspense } from "react";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import StoreBadges from "@/components/StoreBadges";
+import RatingSummary from "@/components/RatingSummary";
 import { COPY } from "@/content/copy";
 
 export default function Home() {
@@ -15,13 +17,13 @@ export default function Home() {
         >
           <div className="mx-auto max-w-4xl text-center">
             <p className="text-sm font-semibold uppercase tracking-[0.2em] text-brand-700">
-              ChainDrive mobile services
+              ChainDrive Ride-Hailing services
             </p>
             <h1
               id="hero-title"
               className="mt-4 text-4xl font-bold tracking-tight text-brand-dark sm:text-5xl"
             >
-              Access ChainDrive from your mobile device
+              Access ChainDrive Ride-Hailing services from your mobile device
             </h1>
             <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-brand-700">
               {COPY.heroDescription}
@@ -76,6 +78,26 @@ export default function Home() {
             <div className="mt-8 flex justify-center">
               <StoreBadges />
             </div>
+          </div>
+        </section>
+
+        <section
+          aria-labelledby="customer-rating-title"
+          className="px-5 py-16 sm:px-8"
+        >
+          <div className="mx-auto max-w-4xl">
+            <div id="customer-rating-title" className="sr-only">
+              Customer ratings
+            </div>
+            <Suspense
+              fallback={
+                <div className="rounded-xl border border-brand-dark/15 bg-white p-6">
+                  Loading customer rating...
+                </div>
+              }
+            >
+              <RatingSummary />
+            </Suspense>
           </div>
         </section>
       </main>

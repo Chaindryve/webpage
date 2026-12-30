@@ -394,12 +394,12 @@ Link the Privacy Policy URL in both App Store Connect and Google Play Console.
 
 **Phase 3: Rating system**
 
-- [ ] Prisma schema + migration
-- [ ] `ratingSchema` and `computeSummary` with unit tests
-- [ ] `POST /api/ratings` with rate limit and honeypot
-- [ ] `GET /api/ratings/summary` with caching
-- [ ] `StarInput`, `RatingForm`, thank-you page
-- [ ] `RatingSummary` with empty state and threshold
+- [x] Prisma schema + migration
+- [x] `ratingSchema` and `computeSummary` with unit tests
+- [x] `POST /api/ratings` with rate limit and honeypot
+- [x] `GET /api/ratings/summary` with caching
+- [x] `StarInput`, `RatingForm`, thank-you page
+- [x] `RatingSummary` with empty state and threshold
 
 **Phase 4: Legal and compliance**
 

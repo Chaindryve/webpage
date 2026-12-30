@@ -1,6 +1,6 @@
 export const COPY = {
   heroDescription:
-    "ChainDrive provides a mobile app for managing and accessing ChainDrive services.",
+    "ChainDrive provides ride hailing services services.",
   about: [
     {
       title: "Mobile access",

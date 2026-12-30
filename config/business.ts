@@ -2,7 +2,7 @@ export const BUSINESS = {
   legalName: "Chaindrive",
   registrationNumber: "9182685",
   address: "41 Oron Road, Akwa Ibom State, Nigeria",
-  supportEmail: "admin@bookchaindrive.com",
+  supportEmail: "support@chaindrive.app",
   supportPhone: "+2349163025889",
-  privacyEmail: "admin@bookchaindrive.com",
+  privacyEmail: "support@chaindrive.app",
 } as const;

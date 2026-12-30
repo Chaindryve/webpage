@@ -9,6 +9,14 @@ const submissionsByHash = new Map<string, RateLimitEntry>();
 const WINDOW_MS = 60 * 60 * 1000;
 const MAX_SUBMISSIONS = 5;
 
+function purgeExpiredEntries(now: number) {
+  for (const [hash, entry] of submissionsByHash) {
+    if (entry.resetAt <= now) {
+      submissionsByHash.delete(hash);
+    }
+  }
+}
+
 export function hashIp(ip: string) {
   const salt = process.env.RATE_LIMIT_SALT;
 
@@ -22,6 +30,7 @@ export function hashIp(ip: string) {
 export function consumeRateLimit(ip: string) {
   const hash = hashIp(ip);
   const now = Date.now();
+  purgeExpiredEntries(now);
   const existing = submissionsByHash.get(hash);
 
   if (!existing || existing.resetAt <= now) {

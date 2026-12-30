@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "ChainDrive",
   description:
-    "ChainDrive provides a mobile app for managing and accessing ChainDrive services.",
+    "ChainDrive connects riders with independent drivers for ride-hailing across Nigeria.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

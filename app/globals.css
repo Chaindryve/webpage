@@ -8,10 +8,10 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-brand-dark: #0f172a;
-  --color-brand-700: #334155;
-  --color-brand-light: #e2e8f0;
-  --color-brand-yellow: #facc15;
+  --color-brand-dark: #17130a;
+  --color-brand-700: #55491f;
+  --color-brand-light: #fff7d6;
+  --color-brand-yellow: #eabf19;
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }

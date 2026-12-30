@@ -24,10 +24,18 @@ export default function SiteHeader() {
           <ul className="flex items-center gap-5 text-sm font-semibold sm:gap-8">
             <li>
               <a
-                href="#about"
+                href="#how-it-works"
                 className="rounded-sm text-brand-dark underline-offset-4 hover:underline focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-yellow"
               >
-                About
+                How it works
+              </a>
+            </li>
+            <li className="hidden sm:block">
+              <a
+                href="#get-started"
+                className="rounded-sm text-brand-dark underline-offset-4 hover:underline focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-yellow"
+              >
+                Riders &amp; drivers
               </a>
             </li>
             <li>

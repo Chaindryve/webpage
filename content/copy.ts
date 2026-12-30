@@ -1,26 +1,21 @@
 export const COPY = {
   heroDescription:
-    "ChainDrive provides ride hailing services services.",
-  about: [
+    "ChainDrive is a Nigerian ride-hailing platform that connects riders with independent drivers. Request a trip, review the fare, track your ride, and keep essential payments in one app.",
+  howItWorks: [
     {
-      title: "Mobile access",
+      title: "Set your trip",
       description:
-        "Use the ChainDrive app to access the service from a mobile device.",
+        "Choose your pickup point and destination, then review the estimated or quoted fare and payment method shown in the app.",
     },
     {
-      title: "Customer support",
+      title: "Match and track",
       description:
-        "Share feedback about your customer service experience with ChainDrive.",
+        "Get matched with an independent driver and follow the trip with live location updates.",
     },
     {
-      title: "Customer service rating",
+      title: "Complete securely",
       description:
-        "Use the rating form to choose a star score and optionally add a comment.",
-    },
-    {
-      title: "Optional follow-up",
-      description:
-        "Provide an email address only when you want ChainDrive to follow up.",
+        "Pay through an available app method, rate your trip, and use the support screen if you need help.",
     },
   ],
 } as const;
